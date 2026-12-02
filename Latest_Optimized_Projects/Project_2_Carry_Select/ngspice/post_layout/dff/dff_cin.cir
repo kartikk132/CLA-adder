@@ -1,0 +1,259 @@
+Transmission-gate DFF | post-layout | clock, setup and hold
+.include "../../TSMC_180nm.txt"
+.include "../../library_post.inc"
+.include "../../load.inc"
+.param SUPPLY=1.8
+.temp 27
+VDD vdd 0 {SUPPLY}
+VLOAD vload 0 {SUPPLY}
+
+* Both data and clock inputs use 50 ps edges.
+* The second rising clock edge samples D. Each row is an independent test copy.
+* Setup = how early D arrives. Hold = how long D stays after sampling.
+VCLK clk 0 PULSE(0 1.8 1n 50p 50p 1.45n 3n)
+
+* Case 0: setup = 1000 ps, capture 0.
+Vdata_0 d0 0 PWL(
++ 0.000000n 1.80 3.000000n 1.80 3.050000n 0.00
++ )
+Xdut_0 d0 clk q0 vdd 0 dff_cin
+Xload_0 q0 load0 vload 0 inv_load
+
+* Case 1: setup = 1000 ps, capture 1.
+Vdata_1 d1 0 PWL(
++ 0.000000n 0.00 3.000000n 0.00 3.050000n 1.80
++ )
+Xdut_1 d1 clk q1 vdd 0 dff_cin
+Xload_1 q1 load1 vload 0 inv_load
+
+* Case 2: setup = 80 ps, capture 0.
+Vdata_2 d2 0 PWL(
++ 0.000000n 1.80 3.920000n 1.80 3.970000n 0.00
++ )
+Xdut_2 d2 clk q2 vdd 0 dff_cin
+Xload_2 q2 load2 vload 0 inv_load
+
+* Case 3: setup = 70 ps, capture 0.
+Vdata_3 d3 0 PWL(
++ 0.000000n 1.80 3.930000n 1.80 3.980000n 0.00
++ )
+Xdut_3 d3 clk q3 vdd 0 dff_cin
+Xload_3 q3 load3 vload 0 inv_load
+
+* Case 4: hold = 20 ps, capture 0.
+Vdata_4 d4 0 PWL(
++ 0.000000n 1.80 3.000000n 1.80 3.050000n 0.00 4.020000n 0.00 4.070000n 1.80
++ )
+Xdut_4 d4 clk q4 vdd 0 dff_cin
+Xload_4 q4 load4 vload 0 inv_load
+
+* Case 5: hold = 10 ps, capture 0.
+Vdata_5 d5 0 PWL(
++ 0.000000n 1.80 3.000000n 1.80 3.050000n 0.00 4.010000n 0.00 4.060000n 1.80
++ )
+Xdut_5 d5 clk q5 vdd 0 dff_cin
+Xload_5 q5 load5 vload 0 inv_load
+
+* Case 6: setup = 120 ps, capture 1.
+Vdata_6 d6 0 PWL(
++ 0.000000n 0.00 3.880000n 0.00 3.930000n 1.80
++ )
+Xdut_6 d6 clk q6 vdd 0 dff_cin
+Xload_6 q6 load6 vload 0 inv_load
+
+* Case 7: setup = 110 ps, capture 1.
+Vdata_7 d7 0 PWL(
++ 0.000000n 0.00 3.890000n 0.00 3.940000n 1.80
++ )
+Xdut_7 d7 clk q7 vdd 0 dff_cin
+Xload_7 q7 load7 vload 0 inv_load
+
+* Case 8: hold = 0 ps, capture 1.
+Vdata_8 d8 0 PWL(
++ 0.000000n 0.00 3.000000n 0.00 3.050000n 1.80 4.000000n 1.80 4.050000n 0.00
++ )
+Xdut_8 d8 clk q8 vdd 0 dff_cin
+Xload_8 q8 load8 vload 0 inv_load
+
+* Case 9: hold = -10 ps, capture 1.
+Vdata_9 d9 0 PWL(
++ 0.000000n 0.00 3.000000n 0.00 3.050000n 1.80 3.990000n 1.80 4.040000n 0.00
++ )
+Xdut_9 d9 clk q9 vdd 0 dff_cin
+Xload_9 q9 load9 vload 0 inv_load
+
+
+.tran 2p 5.160000n 0 2p
+
+.control
+set num_threads=1
+run
+meas tran earlier_0 find v(q0) at=3.85n
+meas tran captured_0 find v(q0) at=4.9n
+let cq_0 = 99
+if abs(earlier_0 - 1.8) <= 0.18
+  if abs(captured_0 - 0.0) <= 0.18
+    meas tran cq_0 trig v(clk) val=0.9 rise=1 td=3.900000n targ v(q0) val=0.9 fall=1 td=3.900000n
+  end
+end
+meas tran earlier_1 find v(q1) at=3.85n
+meas tran captured_1 find v(q1) at=4.9n
+let cq_1 = 99
+if abs(earlier_1 - 0.0) <= 0.18
+  if abs(captured_1 - 1.8) <= 0.18
+    meas tran cq_1 trig v(clk) val=0.9 rise=1 td=3.900000n targ v(q1) val=0.9 rise=1 td=3.900000n
+  end
+end
+meas tran earlier_2 find v(q2) at=3.85n
+meas tran captured_2 find v(q2) at=4.9n
+let cq_2 = 99
+if abs(earlier_2 - 1.8) <= 0.18
+  if abs(captured_2 - 0.0) <= 0.18
+    meas tran cq_2 trig v(clk) val=0.9 rise=1 td=3.900000n targ v(q2) val=0.9 fall=1 td=3.900000n
+  end
+end
+meas tran earlier_3 find v(q3) at=3.85n
+meas tran captured_3 find v(q3) at=4.9n
+let cq_3 = 99
+if abs(earlier_3 - 1.8) <= 0.18
+  if abs(captured_3 - 0.0) <= 0.18
+    meas tran cq_3 trig v(clk) val=0.9 rise=1 td=3.900000n targ v(q3) val=0.9 fall=1 td=3.900000n
+  end
+end
+meas tran earlier_4 find v(q4) at=3.85n
+meas tran captured_4 find v(q4) at=4.9n
+let cq_4 = 99
+if abs(earlier_4 - 1.8) <= 0.18
+  if abs(captured_4 - 0.0) <= 0.18
+    meas tran cq_4 trig v(clk) val=0.9 rise=1 td=3.900000n targ v(q4) val=0.9 fall=1 td=3.900000n
+  end
+end
+meas tran earlier_5 find v(q5) at=3.85n
+meas tran captured_5 find v(q5) at=4.9n
+let cq_5 = 99
+if abs(earlier_5 - 1.8) <= 0.18
+  if abs(captured_5 - 0.0) <= 0.18
+    meas tran cq_5 trig v(clk) val=0.9 rise=1 td=3.900000n targ v(q5) val=0.9 fall=1 td=3.900000n
+  end
+end
+meas tran earlier_6 find v(q6) at=3.85n
+meas tran captured_6 find v(q6) at=4.9n
+let cq_6 = 99
+if abs(earlier_6 - 0.0) <= 0.18
+  if abs(captured_6 - 1.8) <= 0.18
+    meas tran cq_6 trig v(clk) val=0.9 rise=1 td=3.900000n targ v(q6) val=0.9 rise=1 td=3.900000n
+  end
+end
+meas tran earlier_7 find v(q7) at=3.85n
+meas tran captured_7 find v(q7) at=4.9n
+let cq_7 = 99
+if abs(earlier_7 - 0.0) <= 0.18
+  if abs(captured_7 - 1.8) <= 0.18
+    meas tran cq_7 trig v(clk) val=0.9 rise=1 td=3.900000n targ v(q7) val=0.9 rise=1 td=3.900000n
+  end
+end
+meas tran earlier_8 find v(q8) at=3.85n
+meas tran captured_8 find v(q8) at=4.9n
+let cq_8 = 99
+if abs(earlier_8 - 0.0) <= 0.18
+  if abs(captured_8 - 1.8) <= 0.18
+    meas tran cq_8 trig v(clk) val=0.9 rise=1 td=3.900000n targ v(q8) val=0.9 rise=1 td=3.900000n
+  end
+end
+meas tran earlier_9 find v(q9) at=3.85n
+meas tran captured_9 find v(q9) at=4.9n
+let cq_9 = 99
+if abs(earlier_9 - 0.0) <= 0.18
+  if abs(captured_9 - 1.8) <= 0.18
+    meas tran cq_9 trig v(clk) val=0.9 rise=1 td=3.900000n targ v(q9) val=0.9 rise=1 td=3.900000n
+  end
+end
+
+* A passing sample must reach its rail within 110% of the reference delay.
+let clock_to_q_capture_0_ps = 1e12*cq_0
+print clock_to_q_capture_0_ps
+let setup_capture_0_fail_ps = 70
+let setup_capture_0_fail_ok = 0
+if 1e12*cq_3 <= 1.1*clock_to_q_capture_0_ps
+  if abs(captured_3 - 0.0) <= 0.18
+    if abs(earlier_3 - 1.8) <= 0.18
+      let setup_capture_0_fail_ok = 1
+    end
+  end
+end
+print setup_capture_0_fail_ps setup_capture_0_fail_ok
+let setup_capture_0_pass_ps = 80
+let setup_capture_0_pass_ok = 0
+if 1e12*cq_2 <= 1.1*clock_to_q_capture_0_ps
+  if abs(captured_2 - 0.0) <= 0.18
+    if abs(earlier_2 - 1.8) <= 0.18
+      let setup_capture_0_pass_ok = 1
+    end
+  end
+end
+print setup_capture_0_pass_ps setup_capture_0_pass_ok
+let hold_capture_0_fail_ps = 10
+let hold_capture_0_fail_ok = 0
+if 1e12*cq_5 <= 1.1*clock_to_q_capture_0_ps
+  if abs(captured_5 - 0.0) <= 0.18
+    if abs(earlier_5 - 1.8) <= 0.18
+      let hold_capture_0_fail_ok = 1
+    end
+  end
+end
+print hold_capture_0_fail_ps hold_capture_0_fail_ok
+let hold_capture_0_pass_ps = 20
+let hold_capture_0_pass_ok = 0
+if 1e12*cq_4 <= 1.1*clock_to_q_capture_0_ps
+  if abs(captured_4 - 0.0) <= 0.18
+    if abs(earlier_4 - 1.8) <= 0.18
+      let hold_capture_0_pass_ok = 1
+    end
+  end
+end
+print hold_capture_0_pass_ps hold_capture_0_pass_ok
+let clock_to_q_capture_1_ps = 1e12*cq_1
+print clock_to_q_capture_1_ps
+let setup_capture_1_fail_ps = 110
+let setup_capture_1_fail_ok = 0
+if 1e12*cq_7 <= 1.1*clock_to_q_capture_1_ps
+  if abs(captured_7 - 1.8) <= 0.18
+    if abs(earlier_7 - 0.0) <= 0.18
+      let setup_capture_1_fail_ok = 1
+    end
+  end
+end
+print setup_capture_1_fail_ps setup_capture_1_fail_ok
+let setup_capture_1_pass_ps = 120
+let setup_capture_1_pass_ok = 0
+if 1e12*cq_6 <= 1.1*clock_to_q_capture_1_ps
+  if abs(captured_6 - 1.8) <= 0.18
+    if abs(earlier_6 - 0.0) <= 0.18
+      let setup_capture_1_pass_ok = 1
+    end
+  end
+end
+print setup_capture_1_pass_ps setup_capture_1_pass_ok
+let hold_capture_1_fail_ps = -10
+let hold_capture_1_fail_ok = 0
+if 1e12*cq_9 <= 1.1*clock_to_q_capture_1_ps
+  if abs(captured_9 - 1.8) <= 0.18
+    if abs(earlier_9 - 0.0) <= 0.18
+      let hold_capture_1_fail_ok = 1
+    end
+  end
+end
+print hold_capture_1_fail_ps hold_capture_1_fail_ok
+let hold_capture_1_pass_ps = 0
+let hold_capture_1_pass_ok = 0
+if 1e12*cq_8 <= 1.1*clock_to_q_capture_1_ps
+  if abs(captured_8 - 1.8) <= 0.18
+    if abs(earlier_8 - 0.0) <= 0.18
+      let hold_capture_1_pass_ok = 1
+    end
+  end
+end
+print hold_capture_1_pass_ps hold_capture_1_pass_ok
+quit
+.endc
+.end

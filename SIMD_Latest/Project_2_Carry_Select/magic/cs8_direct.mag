@@ -1,0 +1,125 @@
+magic
+tech scmos
+timestamp 1796220324
+<< checkpaint >>
+rect 353 -67 4479 2153
+<< metal3 >>
+rect 66 1033 76 1038
+<< metal4 >>
+rect -75 1515 -72 1520
+rect -91 1502 -88 1507
+rect -96 414 -88 1502
+rect -80 427 -72 1515
+rect -48 700 -43 1489
+rect -75 422 -72 427
+rect -91 409 -88 414
+<< m5contact >>
+rect -80 1515 -75 1520
+rect -96 1502 -91 1507
+rect -48 1489 -43 1494
+rect -48 695 -43 700
+rect -80 422 -75 427
+rect -96 409 -91 414
+<< metal5 >>
+rect 4381 1788 4412 1793
+rect 4381 1775 4412 1780
+rect 4381 1762 4412 1767
+rect 4381 1749 4412 1754
+rect 4381 1736 4412 1741
+rect -75 1515 424 1520
+rect -91 1502 424 1507
+rect -43 1489 424 1494
+rect 393 1476 424 1481
+rect 393 1463 424 1468
+rect 393 1450 424 1455
+rect 393 1437 424 1442
+rect 393 1424 424 1429
+rect 393 1411 424 1416
+rect 393 1398 424 1403
+rect 393 1385 424 1390
+rect -43 695 4412 700
+rect 4381 682 4412 687
+rect 4381 669 4412 674
+rect 4381 656 4412 661
+rect 4381 643 4412 648
+rect -75 422 424 427
+rect -91 409 424 414
+rect 393 396 424 401
+rect 393 383 424 388
+rect 393 370 424 375
+rect 393 357 424 362
+rect 393 344 424 349
+rect 393 331 424 336
+rect 393 318 424 323
+rect 393 305 424 310
+rect 393 292 424 297
+use cs24_comb  upper
+timestamp 1796152564
+transform 1 0 408 0 1 1116
+box 12 -23 4004 970
+use cs24_comb  lower
+timestamp 1796152564
+transform 1 0 408 0 1 23
+box 12 -23 4004 970
+<< labels >>
+rlabel metal5 394 293 395 294 0 a0
+port 1 nsew signal input
+rlabel metal5 394 306 395 307 0 a1
+port 2 nsew signal input
+rlabel metal5 394 319 395 320 0 a2
+port 3 nsew signal input
+rlabel metal5 394 332 395 333 0 a3
+port 4 nsew signal input
+rlabel metal5 394 1386 395 1387 0 a4
+port 5 nsew signal input
+rlabel metal5 394 1399 395 1400 0 a5
+port 6 nsew signal input
+rlabel metal5 394 1412 395 1413 0 a6
+port 7 nsew signal input
+rlabel metal5 394 1425 395 1426 0 a7
+port 8 nsew signal input
+rlabel metal5 394 345 395 346 0 b0
+port 9 nsew signal input
+rlabel metal5 394 358 395 359 0 b1
+port 10 nsew signal input
+rlabel metal5 394 371 395 372 0 b2
+port 11 nsew signal input
+rlabel metal5 394 384 395 385 0 b3
+port 12 nsew signal input
+rlabel metal5 394 1438 395 1439 0 b4
+port 13 nsew signal input
+rlabel metal5 394 1451 395 1452 0 b5
+port 14 nsew signal input
+rlabel metal5 394 1464 395 1465 0 b6
+port 15 nsew signal input
+rlabel metal5 394 1477 395 1478 0 b7
+port 16 nsew signal input
+rlabel metal5 394 397 395 398 0 cin
+port 17 nsew signal input
+rlabel metal3 67 1034 68 1035 0 simd_mode
+port 18 nsew signal input
+rlabel metal5 4382 644 4383 645 0 s0
+port 19 nsew signal output
+rlabel metal5 4382 657 4383 658 0 s1
+port 20 nsew signal output
+rlabel metal5 4382 670 4383 671 0 s2
+port 21 nsew signal output
+rlabel metal5 4382 683 4383 684 0 s3
+port 22 nsew signal output
+rlabel metal5 4382 1737 4383 1738 0 s4
+port 23 nsew signal output
+rlabel metal5 4382 1750 4383 1751 0 s5
+port 24 nsew signal output
+rlabel metal5 4382 1763 4383 1764 0 s6
+port 25 nsew signal output
+rlabel metal5 4382 1776 4383 1777 0 s7
+port 26 nsew signal output
+rlabel metal5 4382 1789 4383 1790 0 c8
+port 27 nsew signal output
+rlabel metal5 400 696 401 697 0 c4
+port 28 nsew signal output
+rlabel metal4 -95 417 -94 418 0 vdd
+port 29 nsew power bidirectional
+rlabel metal4 -79 430 -78 431 0 vss
+port 30 nsew ground bidirectional
+<< end >>

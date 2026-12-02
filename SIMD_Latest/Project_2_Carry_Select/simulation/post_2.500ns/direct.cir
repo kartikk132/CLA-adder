@@ -1,0 +1,153 @@
+Part II 2+2 Carry-Select direct
+.include "../../../../TSMC_180nm.txt"
+.include "direct_extracted.inc"
+.temp 27
+Vcore core 0 1.8
+Vdrv drv 0 1.8
+Vld ld 0 1.8
+Xdut a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin simd_mode s0 s1 s2 s3 s4 s5 s6 s7 c8 c4 core 0 cs8_direct
+Va0r a0r 0 PWL(
++ 0.000000n 1.80 21.000000n 1.80 21.050000n 0.00 23.500000n 0.00 23.550000n 1.80 26.000000n 1.80 26.050000n 0.00
++ )
+Xa0d1 a0r a0n drv 0 inv_u
+Xa0d2 a0n a0 drv 0 inv_u
+
+Va1r a1r 0 PWL(
++ 0.000000n 1.80 11.000000n 1.80 11.050000n 0.00 13.500000n 0.00 13.550000n 1.80 16.000000n 1.80 16.050000n 0.00 23.500000n 0.00 23.550000n 1.80 26.000000n 1.80
++ 26.050000n 0.00
++ )
+Xa1d1 a1r a1n drv 0 inv_u
+Xa1d2 a1n a1 drv 0 inv_u
+
+Va2r a2r 0 PWL(
++ 0.000000n 1.80 16.000000n 1.80 16.050000n 0.00 18.500000n 0.00 18.550000n 1.80 21.000000n 1.80 21.050000n 0.00 23.500000n 0.00 23.550000n 1.80 26.000000n 1.80
++ 26.050000n 0.00
++ )
+Xa2d1 a2r a2n drv 0 inv_u
+Xa2d2 a2n a2 drv 0 inv_u
+
+Va3r a3r 0 PWL(
++ 0.000000n 1.80 11.000000n 1.80 11.050000n 0.00 13.500000n 0.00 13.550000n 1.80 16.000000n 1.80 16.050000n 0.00 23.500000n 0.00 23.550000n 1.80 26.000000n 1.80
++ 26.050000n 0.00
++ )
+Xa3d1 a3r a3n drv 0 inv_u
+Xa3d2 a3n a3 drv 0 inv_u
+
+Va4r a4r 0 PWL(
++ 0.000000n 1.80 8.500000n 1.80 8.550000n 0.00 16.000000n 0.00 16.050000n 1.80 21.000000n 1.80 21.050000n 0.00 23.500000n 0.00 23.550000n 1.80
++ )
+Xa4d1 a4r a4n drv 0 inv_u
+Xa4d2 a4n a4 drv 0 inv_u
+
+Va5r a5r 0 PWL(
++ 0.000000n 1.80 8.500000n 1.80 8.550000n 0.00 11.000000n 0.00 11.050000n 1.80 13.500000n 1.80 13.550000n 0.00 16.000000n 0.00 16.050000n 1.80 18.500000n 1.80
++ 18.550000n 0.00 23.500000n 0.00 23.550000n 1.80
++ )
+Xa5d1 a5r a5n drv 0 inv_u
+Xa5d2 a5n a5 drv 0 inv_u
+
+Va6r a6r 0 PWL(
++ 0.000000n 1.80 8.500000n 1.80 8.550000n 0.00 16.000000n 0.00 16.050000n 1.80 21.000000n 1.80 21.050000n 0.00 23.500000n 0.00 23.550000n 1.80
++ )
+Xa6d1 a6r a6n drv 0 inv_u
+Xa6d2 a6n a6 drv 0 inv_u
+
+Va7r a7r 0 PWL(
++ 0.000000n 1.80 8.500000n 1.80 8.550000n 0.00 11.000000n 0.00 11.050000n 1.80 13.500000n 1.80 13.550000n 0.00 16.000000n 0.00 16.050000n 1.80 18.500000n 1.80
++ 18.550000n 0.00 23.500000n 0.00 23.550000n 1.80
++ )
+Xa7d1 a7r a7n drv 0 inv_u
+Xa7d2 a7n a7 drv 0 inv_u
+
+Vb0r b0r 0 PWL(
++ 0.000000n 0.00 11.000000n 0.00 11.050000n 1.80 13.500000n 1.80 13.550000n 0.00 16.000000n 0.00 16.050000n 1.80 18.500000n 1.80 18.550000n 0.00 23.500000n 0.00
++ 23.550000n 1.80
++ )
+Xb0d1 b0r b0n drv 0 inv_u
+Xb0d2 b0n b0 drv 0 inv_u
+
+Vb1r b1r 0 PWL(
++ 0.000000n 0.00 16.000000n 0.00 16.050000n 1.80 21.000000n 1.80 21.050000n 0.00 23.500000n 0.00 23.550000n 1.80
++ )
+Xb1d1 b1r b1n drv 0 inv_u
+Xb1d2 b1n b1 drv 0 inv_u
+
+Vb2r b2r 0 PWL(
++ 0.000000n 0.00 16.000000n 0.00 16.050000n 1.80 18.500000n 1.80 18.550000n 0.00 23.500000n 0.00 23.550000n 1.80
++ )
+Xb2d1 b2r b2n drv 0 inv_u
+Xb2d2 b2n b2 drv 0 inv_u
+
+Vb3r b3r 0 PWL(
++ 0.000000n 0.00 11.000000n 0.00 11.050000n 1.80 13.500000n 1.80 13.550000n 0.00 16.000000n 0.00 16.050000n 1.80 21.000000n 1.80 21.050000n 0.00 23.500000n 0.00
++ 23.550000n 1.80
++ )
+Xb3d1 b3r b3n drv 0 inv_u
+Xb3d2 b3n b3 drv 0 inv_u
+
+Vb4r b4r 0 PWL(
++ 0.000000n 0.00 8.500000n 0.00 8.550000n 1.80 13.500000n 1.80 13.550000n 0.00 23.500000n 0.00 23.550000n 1.80 26.000000n 1.80 26.050000n 0.00
++ )
+Xb4d1 b4r b4n drv 0 inv_u
+Xb4d2 b4n b4 drv 0 inv_u
+
+Vb5r b5r 0 PWL(
++ 0.000000n 0.00 8.500000n 0.00 8.550000n 1.80 11.000000n 1.80 11.050000n 0.00 18.500000n 0.00 18.550000n 1.80 21.000000n 1.80 21.050000n 0.00 23.500000n 0.00
++ 23.550000n 1.80 26.000000n 1.80 26.050000n 0.00
++ )
+Xb5d1 b5r b5n drv 0 inv_u
+Xb5d2 b5n b5 drv 0 inv_u
+
+Vb6r b6r 0 PWL(
++ 0.000000n 0.00 8.500000n 0.00 8.550000n 1.80 13.500000n 1.80 13.550000n 0.00 23.500000n 0.00 23.550000n 1.80 26.000000n 1.80 26.050000n 0.00
++ )
+Xb6d1 b6r b6n drv 0 inv_u
+Xb6d2 b6n b6 drv 0 inv_u
+
+Vb7r b7r 0 PWL(
++ 0.000000n 0.00 8.500000n 0.00 8.550000n 1.80 11.000000n 1.80 11.050000n 0.00 18.500000n 0.00 18.550000n 1.80 21.000000n 1.80 21.050000n 0.00 23.500000n 0.00
++ 23.550000n 1.80 26.000000n 1.80 26.050000n 0.00
++ )
+Xb7d1 b7r b7n drv 0 inv_u
+Xb7d2 b7n b7 drv 0 inv_u
+
+Vcinr cinr 0 PWL(
++ 0.000000n 0.00 3.500000n 0.00 3.550000n 1.80 6.000000n 1.80 6.050000n 0.00 8.500000n 0.00 8.550000n 1.80 16.000000n 1.80 16.050000n 0.00 18.500000n 0.00
++ 18.550000n 1.80 21.000000n 1.80 21.050000n 0.00 23.500000n 0.00 23.550000n 1.80
++ )
+Xcind1 cinr cinn drv 0 inv_u
+Xcind2 cinn cin drv 0 inv_u
+
+Vsimd_moder simd_moder 0 PWL(
++ 0.000000n 0.00
++ )
+Xsimd_moded1 simd_moder simd_moden drv 0 inv_u
+Xsimd_moded2 simd_moden simd_mode drv 0 inv_u
+
+Xlds00 s0 s0ld0 ld 0 inv_load
+
+Xlds10 s1 s1ld0 ld 0 inv_load
+
+Xlds20 s2 s2ld0 ld 0 inv_load
+
+Xlds30 s3 s3ld0 ld 0 inv_load
+
+Xlds40 s4 s4ld0 ld 0 inv_load
+
+Xlds50 s5 s5ld0 ld 0 inv_load
+
+Xlds60 s6 s6ld0 ld 0 inv_load
+
+Xlds70 s7 s7ld0 ld 0 inv_load
+
+Xldc80 c8 c8ld0 ld 0 inv_load
+
+.control
+set num_threads=1
+set filetype=binary
+tran 0.005n 28.520000n 0 0.005n
+set curplottitle=NAME-ROLL-Part-II-Q3-Q4
+write direct.raw v(a0) v(a1) v(a2) v(a3) v(a4) v(a5) v(a6) v(a7) v(b0) v(b1) v(b2) v(b3) v(b4) v(b5) v(b6) v(b7) v(cin) v(simd_mode) v(s0) v(s1) v(s2) v(s3) v(s4) v(s5) v(s6) v(s7) v(c8) v(c4) i(vcore) i(vdrv) i(vld)
+quit
+.endc
+.end

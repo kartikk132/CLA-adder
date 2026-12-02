@@ -1,0 +1,46 @@
+Bit parity (XOR) | post-layout | p_tg_xor_buf_compact_routefix
+.include "../../TSMC_180nm.txt"
+.include "../../library_post.inc"
+.include "../../load.inc"
+.param SUPPLY=1.8
+.temp 27
+VDD vdd 0 {SUPPLY}
+VLOAD vload 0 {SUPPLY}
+
+* Test the output against one 20/10-lambda inverter load.
+Xdut a b out vdd 0 p_tg_xor_buf_compact_routefix
+Xload out out_load vload 0 inv_load
+* Case 1: b rise, output rise.
+* Case 2: a fall, output fall.
+* Case 3: a fall, output rise.
+Va a 0 PWL(
++ 0.000000n 0.00 2.100000n 0.00 2.150000n 1.80 3.000000n 1.80 3.050000n 0.00 4.100000n 0.00 4.150000n 1.80 5.000000n 1.80
++ 5.050000n 0.00
++ )
+Vb b 0 PWL(
++ 0.000000n 0.00 1.000000n 0.00 1.050000n 1.80 2.100000n 1.80 2.150000n 0.00 4.100000n 0.00 4.150000n 1.80
++ )
+
+.tran 2.5p 6.000000n 0 2.5p
+
+.control
+set num_threads=1
+run
+meas tran delay_1 trig v(b) val=0.9 rise=1 td=0.990000n targ v(out) val=0.9 rise=1 td=0.990000n
+meas tran rail_before_1 find v(out) at=0.920000n
+meas tran rail_after_1 find v(out) at=1.850000n
+meas tran delay_2 trig v(a) val=0.9 fall=1 td=2.990000n targ v(out) val=0.9 fall=1 td=2.990000n
+meas tran rail_before_2 find v(out) at=2.920000n
+meas tran rail_after_2 find v(out) at=3.850000n
+meas tran delay_3 trig v(a) val=0.9 fall=1 td=4.990000n targ v(out) val=0.9 rise=1 td=4.990000n
+meas tran rail_before_3 find v(out) at=4.920000n
+meas tran rail_after_3 find v(out) at=5.850000n
+
+* These delays use the middle of the voltage swing (0.9 V).
+let worst_rise_ps = 1e12 * max(delay_1,delay_3)
+print worst_rise_ps
+let worst_fall_ps = 1e12 * delay_2
+print worst_fall_ps
+quit
+.endc
+.end
